@@ -50,10 +50,21 @@ impl Session {
         self.phase = Phase::Reviewing;
         Ok(())
     }
-    pub fn clear(&mut self) { self.image = None; self.source_application = None; self.phase = Phase::Idle; }
-    pub fn snapshot(&self) -> (Phase, usize) { (self.phase, self.image.as_ref().map_or(0, String::len)) }
-    pub fn generation(&self) -> u64 { self.generation }
-    pub fn source_application(&self) -> Option<&str> { self.source_application.as_deref() }
+    pub fn clear(&mut self) {
+        self.image = None;
+        self.source_application = None;
+        self.generation = self.generation.wrapping_add(1);
+        self.phase = Phase::Idle;
+    }
+    pub fn snapshot(&self) -> (Phase, usize) {
+        (self.phase, self.image.as_ref().map_or(0, String::len))
+    }
+    pub fn generation(&self) -> u64 {
+        self.generation
+    }
+    pub fn source_application(&self) -> Option<&str> {
+        self.source_application.as_deref()
+    }
 }
 
 #[cfg(test)]
@@ -125,5 +136,16 @@ mod tests {
         assert_eq!(session.snapshot(), (Phase::Reviewing, 0));
         session.reselect().unwrap();
         assert_ne!(session.generation(), first);
+    }
+
+    #[test]
+    fn clear_invalidates_an_in_flight_capture_generation() {
+        let mut session = Session::default();
+        session.begin(None).unwrap();
+        session.capture().unwrap();
+        let capturing = session.generation();
+        session.clear();
+        assert_ne!(session.generation(), capturing);
+        assert_eq!(session.snapshot(), (Phase::Idle, 0));
     }
 }
