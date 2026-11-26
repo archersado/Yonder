@@ -1,0 +1,11 @@
+# Analyzer Q2 — Windows execution chains
+
+Commit: `3643a0e5f77c584c81eb4849aaf622b7fdd94cce`; 12 files.
+
+- **Load-bearing:** BUA is wired through MCP `browser_execute` → protocol → Gateway → `browser_use::execute_agent_action` → Windows `EgoLiteBridge`. `apps/yonder-cli/src/main.rs:288-309 (request) @ 3643a0e`; `crates/application/src/gateway.rs:498-530 (handle_encoded_with_runtimes) @ 3643a0e`; `apps/desktop/src/lib.rs:106-154 (ego_browser_path) @ 3643a0e`; `:209-211`; `crates/adapters/src/ego_lite.rs:203-230 (impl BrowserUsePort) @ 3643a0e`.
+- Windows ego-lite uses PowerShell to run the runtime's Node worker. Missing runtime, PowerShell/import failure or spawn failure becomes dependency unavailable/unknown. `crates/adapters/src/ego_lite.rs:40-48 (new) @ 3643a0e`; `:98-139 (run)`.
+- Windows product evidence records a complete BUA flow and `cua_executed:false`. `apps/desktop/evidence/ds-s1-windows-20261029/native-bua-success-result.json:2-21 @ 3643a0e`; `:126-128`.
+- **Load-bearing:** CUA reaches protocol, CLI, Gateway and a generic `CuaWorker`, but Windows `TaskHost` does not construct or inject it. `apps/desktop/src/lib.rs:157-171 (TaskHost) @ 3643a0e`; `:212-245 (TaskHost::open)`; `:439-468 (query_session)`; `crates/adapters/src/cua.rs:104-341 (CuaWorker/ComputerUsePort) @ 3643a0e`.
+- Windows Computer capability is `DependencyMissing`; calls fail before execution. `crates/application/src/gateway.rs:399-416 @ 3643a0e`; `:532-603`; `:1131-1156`.
+- **Load-bearing:** Command and File have no Application Port, Adapter, protocol Capability/Request, Gateway branch or MCP tool; they have no product unavailable response because no request surface exists. `crates/protocol/src/lib.rs:17-40 (Capability) @ 3643a0e`; `apps/yonder-cli/src/main.rs:402-419 (tools) @ 3643a0e`.
+- Document has `DocumentPort` and `OoxmlDocumentAdapter`, but no `TaskHost` field, Gateway/protocol request or MCP tool. It is implemented below the product composition boundary. `crates/application/src/document.rs:41-52 (DocumentPort) @ 3643a0e`; `crates/adapters/src/document.rs:201-273 (impl DocumentPort) @ 3643a0e`; `apps/desktop/src/lib.rs:157-175 (TaskHost) @ 3643a0e`; `apps/yonder-cli/src/main.rs:402-419 (tools) @ 3643a0e`.
