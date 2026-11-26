@@ -1,0 +1,24 @@
+{
+    "platform":  "windows",
+    "change":  "cx-s2-windows-attachment-delivery",
+    "stage":  "product-e2e",
+    "attachment_capability":  true,
+    "dpi":  96,
+    "preview_visible":  true,
+    "agent_decoded_png":  true,
+    "physical_size":  {
+                          "width":  392,
+                          "height":  163
+                      },
+    "attachment_bytes":  34309,
+    "attachment_chunks":  1,
+    "attachment_mime":  "image/png",
+    "agent_input_attachment_match":  true,
+    "agent_input_result":  "accepted",
+    "passed":  true,
+    "cleanup":  {
+                    "process_stopped":  true,
+                    "agent_disabled":  true,
+                    "temporary_data_removed":  true
+                }
+}

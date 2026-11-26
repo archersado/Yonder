@@ -3,7 +3,7 @@
 Story: CX-S2  
 Epic: CX  
 Status: verifying
-OpenSpec: cx-s2-windows-region-capture
+OpenSpec: cx-s2-windows-attachment-delivery
 
 ## 设计文档
 
@@ -15,7 +15,11 @@ OpenSpec: cx-s2-windows-region-capture
 
 用户可理解名称确定为“圈选提问”，不再使用“指针模式”。macOS既有子范围不变。Windows 96 DPI负坐标副屏及192 DPI主屏WGC统一样本均连续三次通过；按2026-11-04用户要求，Preview扩围至已验证的96/192 DPI，其他DPI安全降级为无图确认。应用切换、来源应用、物理断开及其他高DPI仍是后续门禁。
 
+2026-11-04后续实机反馈仍出现“圈选后图片未显示”。现有证据分别证明Windows WGC像素捕获、高DPI确认卡与通用附件协议，但没有用同一次正式产品运行闭合“真实圈选→确认卡显示本轮PNG→同一AgentSession收到并解码附件→accepted后清理”。已建立[Windows附件交付闭环Change](../../../../openspec/changes/cx-s2-windows-attachment-delivery/proposal.md)；本Change先复现并分类失败阶段，再在Accepted AD-CX-01/02边界内修复，不以独立捕获探针或macOS附件证据代替Windows产品E2E。
+
 ## OpenSpec 与验证
+
+[Windows附件交付闭环Change](../../../../openspec/changes/cx-s2-windows-attachment-delivery/proposal.md)已建立proposal/design/tasks/delta spec，待实现失败复现、受控本地Agent附件接收器和Windows正式产品原生矩阵；实现完成后必须创建独立Verification Goal，PASS前不得Archive或据此宣称CX-S2完整通过。
 
 已创建 [cx-s2-region-capture-spike](../../../../openspec/changes/cx-s2-region-capture-spike/proposal.md)。不得直接复制参考插件的全屏常驻覆盖层、全局输入监听或云端会话实现。[Windows 100% DPI受限产品接线](../../../../openspec/changes/archive/2026-11-03-cx-s2-windows-region-capture/proposal.md)已由非实现者复核PASS并归档；完整CX-S2仍保持`verifying`。
 

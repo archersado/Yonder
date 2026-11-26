@@ -727,16 +727,25 @@ async fn region_preview_capture(window: WebviewWindow, rect: RegionRect, preview
         if session.snapshot().0 != yonder_application::region_preview::Phase::Capturing { return Err("preview-invalid-state".into()); }
         session.generation()
     };
-    let monitor = match window.current_monitor().ok().flatten() {
-        Some(monitor) => monitor,
-        None => return capture_failure(&preview, generation, "capture-failed"),
+    // 选择层在调用本命令前已经隐藏；Windows 对隐藏窗口可能不再返回
+    // current_monitor。窗口本身仍固定在目标显示器的 work area，因此以其
+    // 物理位置和尺寸换算选区，既保留负坐标，也避免错误回退到主显示器。
+    let area_position = match window.outer_position() {
+        Ok(position) => position,
+        Err(_) => return capture_failure(&preview, generation, "capture-failed"),
     };
-    let area = monitor.work_area();
-    let Some((x, y, width, height)) = physical_region(&rect, area.position, area.size) else {
+    let area_size = match window.outer_size() {
+        Ok(size) => size,
+        Err(_) => return capture_failure(&preview, generation, "capture-failed"),
+    };
+    let Some((x, y, width, height)) = physical_region(&rect, area_position, area_size) else {
         return capture_failure(&preview, generation, "capture-failed");
     };
     #[cfg(target_os = "macos")]
-    { let scale = monitor.scale_factor();
+    { let scale = match window.scale_factor() {
+        Ok(scale) => scale,
+        Err(_) => return capture_failure(&preview, generation, "capture-failed"),
+      };
       let captured = match tokio::task::spawn_blocking(move || capture_region_image((f64::from(x) / scale).round() as i32, (f64::from(y) / scale).round() as i32, (f64::from(width) / scale).round() as i32, (f64::from(height) / scale).round() as i32)).await {
         Ok(captured) => captured,
         Err(_) => return capture_failure(&preview, generation, "capture-failed"),

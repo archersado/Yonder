@@ -38,6 +38,14 @@ macOS ScreenCaptureKit/CoreGraphics候选与Windows Graphics Capture候选必须
 
 系统安全界面、密码管理器、用户排除应用和受保护内容拒绝捕获。屏幕权限撤销、显示器断开或覆盖层崩溃必须fail closed并恢复输入。外部发送需要用户确认，unknown不自动重试。
 
+### Windows附件交付闭环
+
+Windows产品E2E必须沿用现有所有权和单一传输链：Desktop只从可信入口创建PreviewSession，`region_capture_windows`只返回本轮有界PNG，Application的`AgentInputHub`冻结当前支持附件的已认证会话，Desktop local socket在同一会话按begin/chunk/finish/input顺序发送。受控验证Agent必须校验MIME、总字节数、分块顺序和PNG解码，并明确返回accepted、rejected或unknown；不得从本机临时路径读取图片，也不得建立第二条连接。
+
+复现与诊断只记录阶段和有界元数据，将失败稳定分类为`capture`、`preview-generation`、`session-capability`、`attachment-transfer`、`agent-input`或`cleanup`。诊断不得记录正文、截图、base64、完整哈希、完整Payload或本机路径。修复只能落在上述既有链路的责任模块中，不新增第二状态所有者、协议模型或持久化字段。
+
+独立Verification Goal至少覆盖96 DPI和192 DPI各一次accepted闭环，以及unsupported capability、rejected、unknown/断连和重新圈选旧代次隔离。每次运行必须证明确认卡显示的图片与Agent解码的附件来自同一Preview generation，并在结束后无会话附件残留。
+
 ## 架构影响
 
-该Story新增显式屏幕区域上下文和用户向Agent发起请求的边界。AD-CX-01已接受macOS既有子范围及Windows 96/192 DPI Preview，AD-CX-02已接受临时附件提交；均不改变持久化、依赖方向或状态所有者。其他高DPI、Windows原生清场和完整跨显示器范围仍须后续Change。
+该Story新增显式屏幕区域上下文和用户向Agent发起请求的边界。AD-CX-01已接受macOS既有子范围及Windows 96/192 DPI Preview，AD-CX-02已接受临时附件提交；Windows附件交付闭环属于两项Accepted决策内的conforming验证与缺陷修复，不改变协议、持久化、依赖方向或状态所有者。其他高DPI、Windows原生清场和完整跨显示器范围仍须后续Change。
