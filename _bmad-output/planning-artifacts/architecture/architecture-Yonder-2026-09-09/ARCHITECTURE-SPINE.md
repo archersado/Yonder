@@ -167,6 +167,10 @@ SQLite 存元数据并使用 FTS5；大内容存加密附件。Agent 只能经 C
 
 2026-09-17 Agent输入补充（Accepted AD-VI-02）：显式用户输入通过已绑定`AgentSession`的双工信道发送`agent.input`；本地UDS/Named Pipe与云端主动WSS复用同一协议及确认语义，不使用MCP反向注入，不把输入正文写入任务库、事件、Outbox或日志。
 
+2026-11-17 会议伴听技术路线补充（[AD-VI-03](AD-VI-03-MEETING-AUDIO-ROUTE.md)，2026-11-26 到期复核为 Rejected）：本轮隔离 Spike 取得部分 Windows 机制证据，缺双平台与原生闭环；系统混音不得伪装成会议对方，不接产品协议、持久化或正式 UI。
+
+2026-11-18 MeetMind 录音拆分路线（[AD-VI-04](AD-VI-04-CLOUD-MEETING-AUDIO-SPLIT.md)，2026-11-26 到期复核为 Rejected）：用户选定“Yonder 原生双路采集 + 独立云端流式 ASR”的目标方向仍保留；本轮公开样本没有关闭真实云端、双平台与隐私门禁。MeetMind 文件 Worker 仅作离线基线，Yonder 仍为云端客户端；不得因本条开启产品上传或引入端侧大模型包。
+
 研发私有stdio正式宿主接入见[AD-AG-03](AD-AG-03-DESKTOP-STDIO-DEVELOPMENT.md)，不替代生产本地Socket认证。
 
 未开始任务取消子范围按[AD-TM-04](AD-TM-04-PENDING-CANCELLATION.md)，执行中停止确认仍待TM-S3。

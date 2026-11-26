@@ -1,0 +1,30 @@
+{
+  "schema_version": "yonder-meeting-listen-asr-candidate/v1",
+  "platform": "windows",
+  "runtime": {
+    "project": "k2-fsa/sherpa-onnx",
+    "version": "2.0.1",
+    "binary_reported_git_sha1": "af2d8d81",
+    "release_asset": "sherpa-onnx-v2.0.1-win-x64-shared-MD-Release-no-tts.tar.bz2",
+    "release_url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/v2.0.1/sherpa-onnx-v2.0.1-win-x64-shared-MD-Release-no-tts.tar.bz2",
+    "archive_sha256": "11fd6a50b97eed38b54fb16d8219f49b16aa7f6a8e43a042316469ef47652e82",
+    "executable_sha256": "92856e70d98a1a9d9dd6c0bc2d567848bfb5047ac875feeeaad6be10b9ccf205"
+  },
+  "model": {
+    "name": "sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23",
+    "archive_url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23.tar.bz2",
+    "archive_sha256": "2cbd71b640d9c37d3784f29367333a4577b0398b62e9deeed418170b081cba8b",
+    "declared_license": "apache-2.0",
+    "encoder_int8_sha256": "1c556ea57cec304e55ec4b72e52c1cc098bb01476ed7d90f3de939fe126487b1",
+    "decoder_sha256": "5ee0f03a2768ff1d5c83ef3a493243c7935d316cd41280037b14783a3467cc78",
+    "joiner_int8_sha256": "a7cf9d82757bdcf786059454495a9ca95e4bd7347f72473fc08d794475c36169",
+    "tokens_sha256": "8b294db9045d6e5f94647f4c1eec1af4da143a75053c399611444b378ff966ac"
+  },
+  "probe_source_sha256": "97570316cb2cc7ff8a1dc132570b5a9f38fe51ec4ddd52deaea02d86f0500118",
+  "dual_public_asr_source_sha256": "9035af990b0bc794a50cc3057fc50f8e5c1f1baefb28f177d38b427259ac6669",
+  "dual_public_asr_build_script_sha256": "11ecf6eea1b6f861cb146a9fdfb3c7f476ca13b8f392d959a81a3828cd9a9f18",
+  "dual_public_asr_executable_sha256": "8d6287d3fe4e366a8e71cb1c03a9ec8671745842ff0862c2b9452044a2bf54d5",
+  "runtime_and_model_paths_ignored_by_git": true,
+  "product_dependency_accepted": false,
+  "admission_ready": false
+}
