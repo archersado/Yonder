@@ -1,0 +1,1 @@
+{"schema_version":"yonder-windows-cua-lifecycle-read-probe/v1","platform":"windows","fixture_ready":true,"initial_target_matched":true,"initial_decoy_matched":true,"replacement_same_hwnd":false,"old_target_absent_from_sdk_list":true,"stale_get_window_state":"rejected","replacement_matched":true,"decoy_unchanged":true,"window_generation_proven":false,"admission_ready":false}

@@ -1,0 +1,1 @@
+{"schema_version":"yonder-windows-other-process-input-probe/v1","platform":"windows","event_kind":"f24_key_up_only","injector_separate_process":true,"injection_sent":true,"diagnostic_thread_running":true,"unknown_injected_events_observed":1,"user_events_observed":0,"injected_flag_observed":true,"driver_attribution_proven":false,"hook_health_proven":false,"admission_ready":false}

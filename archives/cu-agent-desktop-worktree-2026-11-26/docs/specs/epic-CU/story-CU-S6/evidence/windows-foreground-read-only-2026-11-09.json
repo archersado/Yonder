@@ -1,0 +1,15 @@
+{
+  "schema_version": "yonder-windows-cua-foreground-probe/v1",
+  "platform": "windows",
+  "probe_ready": true,
+  "target_candidate": true,
+  "stable_read": true,
+  "visible": true,
+  "root_window": true,
+  "nonempty_bounds": true,
+  "process_instance_readable": true,
+  "input_desktop_checked": true,
+  "window_generation_proven": false,
+  "admission_ready": false,
+  "reason": "candidate_only"
+}

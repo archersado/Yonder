@@ -1,0 +1,1 @@
+{"schema_version":"yonder-windows-f24-correlation-diagnostic/v1","platform":"windows","injection_sent":true,"hook_detach_requested":true,"hook_detached":true,"hook_f24_up_count":0,"raw_f24_up_count":1,"hook_injected_flag":false,"raw_errors":0,"pair_within_250ms":false,"pair_latency_ms":null,"hook_health_proven":false,"source_attribution_proven":false,"admission_ready":false}

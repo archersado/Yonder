@@ -1,0 +1,61 @@
+{
+  "schema_version": "agent-desktop-spike-sample-definitions/v3",
+  "source_revision": "8ffecc1d3d088727f8d84baf4dde0224aab2e8ad",
+  "base_sample_catalog_sha256": "dd1f93746f9e2e9c38adfb945645b2f7eb64085f9cc79192a0ce400fbd3ba3ad",
+  "base_sample_definitions_sha256": "6bda6b0be4fd204c2efc9957252a42d79c3a48e3233db98f966dbd2e13410136",
+  "previous_v2_definitions_sha256": "593d153577f201831bdbd2e3103bff9b634dec740a4153ecbc769662c0bc73d1",
+  "required_base_samples": [
+    "IDENTITY-01", "IDENTITY-02", "ELEMENT-01", "APPSET-01", "APPSET-02",
+    "FOCUS-01", "INPUT-01", "INPUT-02", "INPUT-03", "CANCEL-01",
+    "CANCEL-02", "FAULT-01", "DISPLAY-01", "PERMISSION-01", "DIST-01"
+  ],
+  "platforms_required": ["windows", "macos"],
+  "default_action_deadline_ms": 10000,
+  "post_observe_deadline_ms": 5000,
+  "stable_window_ms": 500,
+  "minimum_sample_gap_ms": 250,
+  "automatic_retry_count": 0,
+  "deadline_date": "2026-11-23",
+  "mechanism_gates": [
+    {
+      "id": "S7-SOURCE-01",
+      "phase": "read_only",
+      "action": "none",
+      "predicate": "new fixed revision and independent patch, source, lock, sample and toolchain provenance are reproducible",
+      "oracle": "independent hash and source-tree verification",
+      "on_failure": "rejected"
+    },
+    {
+      "id": "S7-DELIVERY-01",
+      "phase": "read_only",
+      "action": "none",
+      "predicate": "every required action terminal and fallback has a final target-bound delivery hypothesis or an explicit unproven verdict",
+      "oracle": "complete call graph and terminal inventory for each platform",
+      "on_failure": "rejected"
+    },
+    {
+      "id": "S7-DELIVERY-02",
+      "phase": "controlled_fixture",
+      "action": "qualified_ref_fixture_action",
+      "predicate": "retained target only receives its intended action; replacement and decoy receive zero actions after stale target",
+      "oracle": "independent fixture generation and side-effect counters, including full HWND reuse or explicit environment_unavailable",
+      "on_failure": "rejected"
+    },
+    {
+      "id": "S7-INPUT-01",
+      "phase": "controlled_fixture",
+      "action": "controlled_input_only",
+      "predicate": "ten physical user rounds, ten current-worker synthetic rounds and ten other-process same-marker rounds have zero missed or wrong classifications",
+      "oracle": "independent source and observer-health evidence, not metadata equality",
+      "on_failure": "rejected"
+    },
+    {
+      "id": "S7-INPUT-02",
+      "phase": "controlled_fixture",
+      "action": "none",
+      "predicate": "observer loss, timeout, restart, desktop or session switch, permission change and worker crash freeze admission before next flush",
+      "oracle": "supervisor generation and zero new action frames",
+      "on_failure": "rejected"
+    }
+  ]
+}

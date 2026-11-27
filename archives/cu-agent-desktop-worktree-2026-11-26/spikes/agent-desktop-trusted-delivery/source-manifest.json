@@ -1,0 +1,28 @@
+{
+  "schema_version": "yonder-agent-desktop-trusted-delivery-source-manifest/v1",
+  "phase": "fixed_unmodified_source_windows_native_probe",
+  "source_revision": "8ffecc1d3d088727f8d84baf4dde0224aab2e8ad",
+  "source_git_tree_oid": "0882a3817b4c0a92af9439fa53ffb095fd5ffeb3",
+  "upstream_cargo_lock_sha256": "c7368b28d7a30487555f3ba10589f4624e2e405cb088f17a796b6ad519d777dc",
+  "sample_definitions_sha256": "abf3851ab191e6e0af26f027a2c1bb4f85295a14ef1f56f4955fe2789f9eeb95",
+  "patches": [],
+  "toolchain_artifacts": [
+    {
+      "platform": "windows",
+      "cargo_version": "cargo 1.99.1 (5f94df478 2026-08-27)",
+      "rustc_version": "rustc 1.99.1 (58cf8f9c3 2026-10-13)"
+    }
+  ],
+  "built_artifacts": [
+    {
+      "platform": "windows",
+      "kind": "isolated_test_binary",
+      "path": "spikes/agent-desktop-trusted-delivery/native-probe/target/debug/deps/windows_retained_action-6348ddc8d423e831.exe",
+      "sha256": "36ee2b9e97f12b35b3cb7536555a04fdf43910629694722eb4e6b394282247a4"
+    }
+  ],
+  "native_probe_lock_sha256": "42c971baf2f3b30dbae7d1bb8fd226226719e30bff0d76a2dc838d6a798e872f",
+  "native_probe_test_sha256": "ca2ddf76e8ae20eb9d4748ac039985864a81ca49f1bf93fbd6ff5b1fa929c216",
+  "native_probe_fixture_sha256": "5528f8e603f1be0674de5945f8d77143d94847b9feba017d934df2eab25f10f6",
+  "native_dispatch_admitted": false
+}

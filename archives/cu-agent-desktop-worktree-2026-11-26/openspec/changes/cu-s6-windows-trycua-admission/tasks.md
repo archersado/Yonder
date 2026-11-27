@@ -1,0 +1,37 @@
+# CU-S6 任务
+
+- [x] 建立 Proposed AD-CU-09、Story 三份设计与 OpenSpec
+- [x] Windows 无副作用前台目标探针及真实结构化证据（仅基础候选，不表示目标门禁通过）
+- [x] trycua 0.25.0 Windows SDK 只读窗口 ID 对照与 Observe 可用性证据（仅单次候选）
+- [x] Windows 受控目标销毁重建与同属性诱饵的 SDK 只读枚举样本（未覆盖 HWND 复用）
+- [x] 锁定 SDK Windows 工具输入字段与产品 Worker 调用点审计（PID/HWND 参数可用，最终交付身份仍未证明）
+- [x] 核对锁定 SDK 的 JS→UniFFI→Windows DLL `call_tool` 边界（原生深度分析超时，最终交付身份仍未知）
+- [x] 审计既有 `scope=desktop` 透传与 Windows 可信前台目标门槛的关系（记录未决架构项，不改产品）
+- [x] 形成 Windows 动作作用域待审方案及固定样本影响映射（保留 macOS 与产品现状）
+- [ ] Windows 产品准入前定案 `scope=desktop` 的目标安全语义或按动作类型 `unsupported`，必要时先修订 AD-CU-05/09 与产品 Story/OpenSpec
+- [x] Windows 低级输入钩子被动采样与诊断线程显式退出故障样本（不证明静默移除或输入归属）
+- [x] 用户回传 5 秒 Windows 输入聚合样本（342 个未标记注入事件；未证明来源及零漏分）
+- [x] Windows 独立进程 F24 抬键注入分类样本（LLKHF_INJECTED 可见，注入者身份未证明）
+- [x] Windows 钩子主动卸载故障样本（线程存活仍漏事件；健康门禁未通过）
+- [x] Windows Raw Input 与独立注入对照（注入事件也产生 WM_INPUT，不能直接证明物理来源）
+- [x] Windows Raw Input/低级钩子故障对照（主动卸载后聚合计数出现差异；仍无事件级关联和持续健康证明）
+- [x] Windows 受控 F24 单事件跨通道时间配对及主动卸载对照（非事件唯一身份、来源认证或持续健康证明）
+- [x] Windows 开发机 Node/trycua 锁定版本及 Authenticode 只读核对（不等于 Yonder Windows 分发包通过）
+- [x] Windows 五个锁定 npm tarball 的 SHA-512 与本机安装内容逐文件核对（正式 Yonder 产品包仍待验）
+- [x] 临时 Windows 便携目录独立加载锁定 SDK 并只读调用 metadata（复制哈希与清理通过；非正式产品包）
+- [x] 临时 Windows 便携目录启动产品 Worker 并拒绝未知工具（无目标、动作或观察文件；非任务闭环）
+- [x] 运行中 Windows 调试构建只读 Gateway 握手确认 `computer.execute=dependency_missing`（未派发任务或动作）
+- [x] 用户回传 5 秒 Raw Input 鼠标聚合样本（232 个鼠标事件；无键盘来源证明）
+- [x] 用户回传 5 秒 Raw Input 键盘聚合样本（23 个非空设备句柄事件；未证明事件级来源）
+- [x] Windows 受控 HWND 搜索 512 次（仅低位槽位复用，未出现完整句柄复用）
+- [x] Windows 前台 token 完整性只读比较及信息不可读/目标更高的模拟拒绝分支（真实提权目标待验）
+- [x] 用户回传 Windows 真实 medium→high 前台拒绝样本（SDK 未读取；产品 Port 仍关闭）
+- [x] Windows 前台探针加入 Yonder 进程名保守排除；用户回传真实前台拒绝样本，SDK 未读取
+- [x] 用户前台尝试发现 SDK 后目标复查失稳；探针区分原始 SDK 结果并增加等待 Yonder 实际前台的限时模式（自身应用真实拒绝仍待验）
+- [ ] Windows 目标替换、完整 HWND 复用与权限拒绝机制
+- [ ] Windows 输入观察器：真实用户、其他注入、当前 Worker、故障和桌面/会话切换
+- [ ] macOS 对照相同语义的目标与输入样本
+- [ ] Windows/macOS 固定应用、任务/取消/Observe、分发样本
+- [x] 建立独立 Verification Goal 的验收映射、环境与现有证据清单（尚无独立签署结果）
+- [ ] 独立 Verification Goal 复核结果与 AD-CU-09 Accepted/Rejected 结论
+- [ ] 若通过，另建 Windows 产品 Apply Story/OpenSpec；通过验证后 Archive

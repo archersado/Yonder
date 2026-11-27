@@ -1,0 +1,18 @@
+{
+  "schema_version": "yonder-agent-desktop-input-observer-probe/v1",
+  "platform": "windows",
+  "admission_ready": false,
+  "diagnostic_thread_running_before": true,
+  "diagnostic_thread_running_after": true,
+  "thread_or_desktop_lost": false,
+  "generation_non_decreasing": true,
+  "user_events_observed": 342,
+  "unknown_injected_events_observed": 0,
+  "fault_injected": false,
+  "fault_detected": false,
+  "live_thread_before_fault": true,
+  "thread_exit_marked_lost": false,
+  "hook_health_proven": false,
+  "driver_attribution_proven": false,
+  "human_input_sample_proven": false
+}

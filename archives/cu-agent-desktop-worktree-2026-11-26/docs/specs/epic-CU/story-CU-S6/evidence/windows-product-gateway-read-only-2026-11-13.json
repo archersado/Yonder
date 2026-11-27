@@ -1,0 +1,1 @@
+{"schema_version":"yonder-windows-cua-product-gateway-read-only/v1","platform":"windows","probe_ready":true,"gateway_hello_ok":true,"gateway_error_code":0,"reply_kind":"hello","task_read_available":true,"computer_execute_advertised":true,"computer_execute_availability":"dependency_missing","computer_execute_disabled":true,"admission_ready":false}
